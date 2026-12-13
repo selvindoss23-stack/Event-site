@@ -13,8 +13,6 @@
   const chaptersContainer = document.getElementById("chaptersContainer");
   const serviceChipGrid = document.getElementById("serviceChipGrid");
   const selectedCountPill = document.getElementById("selectedCountPill");
-  const floatingStoryPill = document.getElementById("floatingStoryPill");
-  const floatingPillText = document.getElementById("floatingPillText");
 
   function renderChapters() {
     chaptersContainer.innerHTML = chapters
@@ -93,14 +91,6 @@
   function syncSelectionUI() {
     const count = selectedServiceNames.size;
     selectedCountPill.textContent = `${count} Selected`;
-
-    if (count > 0) {
-      floatingStoryPill.hidden = false;
-      floatingPillText.textContent =
-        count === 1 ? "1 service in your story" : `${count} services in your story`;
-    } else {
-      floatingStoryPill.hidden = true;
-    }
 
     document.querySelectorAll("[data-service-toggle]").forEach((btn) => {
       const name = btn.getAttribute("data-service-toggle");
